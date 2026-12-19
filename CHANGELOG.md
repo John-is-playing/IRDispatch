@@ -1,5 +1,47 @@
 # Changelog / 更新日志
 
+## v0.2.2
+
+### 中文
+- 掉头重构为调度排班表中的独立操作项：可与停靠站一起添加、上移/下移/删除，例如“A站停靠 → 掉头 → B站停靠”；启动路线前会校验每个掉头项已选择位置。
+- 指定位置掉头（主方案）：在排班表选中掉头项后打开地图选掉头点，地图自动高亮这一段起点（上一停靠停车点）与终点（下一停靠停车点）；列车到达后停稳并切换换向器（前进/后退取反），随后自动继续下一项。
+- 转车台掉头（次级方案，效率较低）：掉头项可切换为“转车台”方式；地图渲染 IR 转车台并在转台中心显示白色选择方块；列车开上转车台停稳后自动请求转台旋转 180°（由 IR 转车台带车转向），旋转完成后继续下一项；超时或转车台丢失会报错停车并取消任务。
+- 修复此前设置的掉头点在启动“前往站台”或启动排班表时被新任务重置导致仍提示“不掉头无法到达”的问题。
+- 移除调度台旧的「地图选掉头点」按钮，掉头配置统一集中到排班表；无法到达检测与报错停车取消任务行为保留并更新提示。
+
+### English
+- Turnarounds are now independent items in the Schedule Board: add, reorder and delete them alongside stops, e.g. "Stop at A → Turnaround → Stop at B"; starting a route validates that every turnaround item has a chosen position.
+- Turnaround Point (primary): select the turnaround item and pick the point on the map; the map automatically highlights this segment's start (previous stop point) and end (next stop point). The train stops, flips its reverser (forward/backward), and continues to the next item automatically.
+- Turntable turnaround (secondary, slower): switch the item's mode to Turntable; the map renders IR turntables with a white selection square at the table center. The train stops on the turntable, the table is automatically rotated 180° (IR carries the train around), and the route continues after rotation; timeouts or a missing turntable report an error, stop the train and cancel the task.
+- Fixed previously set turnaround points being reset when starting Go-to-Platform or starting a waybill (which caused "unreachable without turnaround" despite a set point).
+- Removed the old Dispatch Desk "Pick Turnaround Point on Map" button; turnaround configuration now lives entirely in the Schedule Board. Unreachable detection and error/stop/cancel behavior are retained with updated messages.
+
+## v0.2.1
+
+### 中文
+- 所有地图界面（调度台/排班表地图选点器、站台编辑器）统一俯视渲染 IR 列车真实模型；进入地图默认以玩家为中心，不再自动跳到最近目标。
+- 停车算法改为按剩余距离与当前速度计算制动距离（v²/(2a)），进入制动距离后一次拉满制动并保持到停稳，消除刹车与油门来回交替；热力保护期间调度引擎不再与速度环争抢油门/制动。
+- 新增无法到达检测：持续行驶约 30 秒且行驶超过 64 格仍无明显靠近目标时广播报错、停车并取消当前任务（释放站台/区间预约并停止对应运单）。
+- 新增地图指定掉头点：调度台选中列车后点「地图选掉头点」在地图铁路位置选点，列车到点停稳并切换换向器后继续前往目标；掉头点附近没有铁路会被拒绝，无法到达掉头点或掉头后仍无法到达同样报错停车并提示重新选择。
+
+### English
+- All map screens (Dispatch Desk/Schedule Board map picker and Platform Editor) now render IR rolling stock models top-down; maps open centered on the player by default instead of jumping to the nearest target.
+- Stopping now computes braking distance from current speed and remaining distance (v²/(2a)), applies full train brake once and holds it until stopped, eliminating throttle/brake alternation; thermal protection no longer fights the speed governor during holds.
+- Added unreachable detection: moving for about 30 seconds and over 64 blocks without meaningful progress toward the target broadcasts an error, stops the train and cancels the current task (releasing platform/block reservations and stopping the waybill).
+- Added map-selected turnaround point: select a train in the Dispatch Desk and use "Pick Turnaround Point on Map" to click a railway position; the train stops there, flips its reverser and resumes toward the target. Points with no nearby railway are rejected; failing to reach the point or still failing after reversing reports an error, stops the train and prompts for reselection.
+
+## v0.2.0
+
+### 中文
+- 新增调度台岔路控制：通过地图选点选择 IR 轨道道岔节点，可手动「直行」「转弯」「自动」并显示强制状态与当前生效方向（修改需 OP 权限等级 2）。
+- 新增自动路线岔路控制：自动调度/运单列车接近前方 48 格内的 IR 道岔时，按当前目标方向与道岔直行轴自动选择直行或转弯；通过后约 3 秒恢复为「自动」；玩家手动强制的岔路优先，不会被自动覆盖。
+- 新增区间占用自动限速：前方 80 格内闭塞分区被其它列车占用或预约时，自动调度列车限速降至配置值（默认 25 km/h，0 为禁用）；新增命令 `/irdispatch section speedlimit [km/h]` 与配置 `section.occupancySpeedLimitKmh`。
+
+### English
+- Added Dispatch Desk switch control: pick an IR track switch node on the map and manually force Straight / Turn / Auto, with forced state and current effective direction shown (OP level 2 required to change).
+- Added automatic route switch control: auto-dispatched/waybill trains approaching an IR switch within 48 blocks choose Straight or Turn based on the current target direction relative to the switch's straight axis; switches return to Auto about 3 seconds after passing; manually forced switches take priority and are not overridden.
+- Added automatic section occupancy speed limit: when a block section ahead (within 80 blocks) is occupied or reserved by another train, the train's speed limit is reduced to a configured value (default 25 km/h, 0 disables); new command `/irdispatch section speedlimit [km/h]` and config `section.occupancySpeedLimitKmh`.
+
 ## v0.1.0
 
 ### 中文

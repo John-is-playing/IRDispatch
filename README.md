@@ -24,7 +24,12 @@
 - 调度台与调度排班表：手动控制列车、路线编排、站台自动停靠、自动装卸载与燃料补给。
 - 站台编辑器与可视化地图选点器：真实地形与轨道地图，范围左上角白色方块为选择点。
 - 区间闭塞与自动调度：信号机/道口控制盒红石输出、ATP 红灯停车、慢车让快车、站台自动分配。
+- 岔路控制：调度台可地图选择 IR 轨道道岔节点并手动「直行」「转弯」「自动」；自动调度/运单列车接近岔路时按目标方向自动切岔，通过后恢复自动。
+- 区间占用自动限速：前方闭塞区间被其它列车占用或预约时，自动调度列车限速降低到配置值（默认 25 km/h，可配置/禁用）。
 - 热力自动控制：蒸汽机车锅炉气压/炉温/水量管理，柴油机车油温降功率与自动熄火冷却。
+- 地图与停车改进：所有地图界面俯视渲染列车模型，进入地图默认以玩家为中心；按制动距离一次制动到位，热力保护与自动导航不再互相争抢油门/制动。
+- 无法到达与掉头操作项：持续无进度判定不可达时广播报错、停车并取消任务；掉头在排班表中作为独立操作项添加，支持地图选掉头点（到达切换换向器）与地图选转车台（次级方案，列车停稳后转台旋转 180°），选点时地图高亮前后停靠点。
+- 排班表掉头项：独立操作项可上移/下移/删除，指定位置（主方案）或转车台（次级方案，较慢）；地图选择转车台时渲染转车台并在中心显示白色选择方块，无功或超时自动报错并取消任务。
 
 完整使用说明与命令列表见：`README.md`（本仓库）或随正式版本附带的使用文档。
 
@@ -44,6 +49,7 @@
 | 配置项 | 默认 | 说明 |
 |---|---|---|
 | `thermal.globalProtection` | `false` | 是否对所有机车（含手动驾驶）启用热力安全保护 |
+| `section.occupancySpeedLimitKmh` | `25` | 前方闭塞区间被其它列车占用/预约时自动调度列车的自动限速（km/h），`0` 为禁用 |
 
 ### 版权声明
 
@@ -73,7 +79,12 @@ This repository is used **only for submitting Issues and obtaining official Rele
 - Dispatch Desk & Schedule Board: manual train control, route planning, automatic platform stops, cargo and fuel automation.
 - Platform Editor & Visual Map Picker: real terrain and track map with one-block white selection squares at the top-left of each range.
 - Block Sections & Auto Dispatch: signal/crossing redstone outputs, ATP stopping before red signals, slow-yields-to-fast scheduling, automatic platform assignment.
+- Switch Control: pick an IR track switch node on the map from the Dispatch Desk to force Straight / Turn / Auto; auto-dispatched/waybill trains switch turnouts automatically according to their target direction and return to Auto after passing.
+- Automatic Section Occupancy Speed Limit: when a block section ahead is occupied or reserved by another train, the auto-dispatched train's speed limit is reduced to a configurable value (default 25 km/h, can be disabled).
 - Thermal Automation: steam boiler pressure/temperature/water management; diesel temperature derating and automatic shutdown/cooling.
+- Map & Stopping Improvements: all map screens render train models top-down and open centered on the player; braking-distance one-shot stops; thermal protection and auto navigation no longer fight over throttle/brake.
+- Unreachable Detection & Turnaround Items: no-progress detection reports an error, stops the train and cancels the task; turnarounds are independent items in the Schedule Board with map-picked turnaround points (flips reverser on arrival) or turntables (secondary, slower: the train stops and the table rotates 180°), and the map highlights the previous/next stop points while picking.
+- Schedule Board Turnaround Items: add/reorder/delete independent turnaround items; choose Turnaround Point (primary) or Turntable (secondary, slower); turntable selection renders turntables on the map with a white selection square at the center; failures or timeouts report an error and cancel the task.
 
 See `README.md` in this repository or the documentation shipped with the release for full usage and commands.
 
@@ -93,6 +104,7 @@ Please use the **Issues** page and include when possible:
 | Key | Default | Description |
 |---|---|---|
 | `thermal.globalProtection` | `false` | Enable thermal safety protection for all locomotives including manual driving |
+| `section.occupancySpeedLimitKmh` | `25` | Speed limit (km/h) applied to auto-dispatched trains when a block section ahead is occupied/reserved by another train; `0` disables |
 
 ### License
 
