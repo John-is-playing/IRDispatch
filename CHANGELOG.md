@@ -1,5 +1,21 @@
 # Changelog / 更新日志
 
+## v0.2.4
+
+### 中文
+- 新增线路网导航（先导航再通行）：把已加载的 IR 轨道构建成轨道拓扑图，任务启动与每次到站先在图上寻路再出发；无路径**提前报错**并取消任务，不再等列车开出去之后靠无进度判定误报。
+- 修复“正常直线也会取消任务”的问题：旧的直线距离无进度判定不再作为主要依据，仅放宽为兜底（约 60 秒/128 格）。
+- 道岔与转车台自动为列车通路：路径经过道岔时提前把对应道岔控制盒切换到直行/转弯（输出保留到下一次请求）；列车停上路径中的转车台后自动把转台旋转到**下一路径方向**再继续；路径需要在没有控制盒的道岔转弯时提前报错提示放置；玩家手动固定的道岔盒会作为寻路约束自动绕开。
+- 运行中列车的区块自动加载/卸载：沿规划路径前方强制加载区块，通过后释放，参考机械动力火车的做法。
+- 柴油油温自适应：120~142°C 区间按温度趋势**逐档**收油门（仍在上升→降低一档；不上升/开始下降→保持），降到 120°C 以下恢复速度环控制；≥142°C 才自动熄火冷却，105°C 自动重启；彻底消除油温与节流阀互相拉扯。
+
+### English
+- Added rail-network navigation (navigate first, then travel): loaded IR track is built into a track topology graph; tasks plan a route on the graph before departing and re-plan at every stop. No path → the task is cancelled **in advance** with an error instead of false "unreachable" reports mid-run.
+- Fixed the issue where trains on perfectly straight track were cancelled: the old straight-line no-progress check is no longer the primary logic and is only kept as a relaxed fallback (~60 s / 128 blocks).
+- Switches and turntables now clear the way automatically: when the route passes a switch, the linked Switch Control Box is pre-set to Straight/Turn (output kept until the next request); when a train stops on a turntable on its route, the table rotates to align with the **next path direction** before continuing; turning at a boxless switch reports an error in advance prompting placement; manually fixed boxes are respected as pathfinding constraints and routed around.
+- Added automatic chunk load/unload for running trains: chunks ahead of the planned route are force-loaded and released once passed (similar to Create's trains).
+- Adaptive diesel temperature control: within 120–142°C the throttle is stepped down **notch by notch** while the temperature keeps rising, held once it stops rising/falls, and normal control resumes below 120°C; the engine is only shut down at ≥142°C with auto-restart at 105°C — no more temperature/throttle fighting.
+
 ## v0.2.3
 
 ### 中文
