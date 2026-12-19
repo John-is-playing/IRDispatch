@@ -1,5 +1,15 @@
 # Changelog / 更新日志
 
+## v0.2.5
+
+### 中文
+- 新增 GitHub Wiki 使用指南页（中英双语）：按实际操作顺序覆盖安装与依赖、方块与物品清单、建立车站与站台、调度台手动控制与单次任务、排班表编排与掉头操作项、道岔控制盒三种模式、信号机与道口控制盒、装卸载与能源补给、热力自动控制策略、线路网导航与自动通路、命令速查、配置项与常见问题。
+- 更新日志页补齐 v0.2.0~v0.2.4 的中英双语条目，并同步「快速开始」页的新物品与操作流程。
+
+### English
+- Added a GitHub Wiki Usage Guide (bilingual): step-by-step coverage of installation and dependencies, blocks and items, creating stations and platforms, dispatch desk manual control and single tasks, schedule board routes with turnaround items, the three switch control box modes, signals and crossing boxes, cargo and fuel automation, thermal control strategy, rail-network navigation and automatic clearing, the command reference, configuration and troubleshooting.
+- The changelog page now covers v0.2.0 through v0.2.4 in both languages, and the Getting Started page lists the new items and flows.
+
 ## v0.2.4
 
 ### 中文
