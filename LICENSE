@@ -1,0 +1,27 @@
+IRDispatch — Proprietary License (All Rights Reserved)
+======================================================
+
+Copyright (c) 2026 IRDispatch. All rights reserved.
+
+This software and its binary releases, documentation and associated files
+(the "Software") are proprietary and confidential. The source code is not
+distributed and must not be disclosed.
+
+1. No license or right is granted except as expressly authorized in writing
+   by the copyright holder.
+2. You may NOT copy, reproduce, modify, translate, merge, publish, distribute
+   modified versions, sublicense, sell, rent, lease, decompile, disassemble,
+   reverse engineer, or create derivative works of the Software.
+3. Official binary releases (unmodified jars) may only be obtained from the
+   authorized Release page of this repository and may be redistributed only
+   in their original, unmodified form, without source code.
+4. The source code must NOT be published, shared, uploaded, mirrored, or made
+   available to any third party on any platform.
+5. Any use in violation of this License immediately terminates any permission
+   granted and may result in legal liability.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+
+中文说明：
+本项目为闭源专有软件，保留所有权利。仅允许通过官方 Release 页面获取未修改的
+正式二进制版本；禁止反编译、反向工程、公开或传播源代码，禁止再分发修改版本。

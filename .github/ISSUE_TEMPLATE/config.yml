@@ -1,0 +1,4 @@
+# 请使用 Issue 模板提交；本仓库为闭源项目的发布与 Issues 渠道，不包含源代码。
+# Please use the issue templates. This repository is only for releases and issues of a closed-source project; no source code is included.
+
+blank_issues_enabled: true
