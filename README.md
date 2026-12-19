@@ -24,7 +24,9 @@
 - 调度台与调度排班表：手动控制列车、路线编排、站台自动停靠、自动装卸载与燃料补给。
 - 站台编辑器与可视化地图选点器：真实地形与轨道地图，范围左上角白色方块为选择点。
 - 区间闭塞与自动调度：信号机/道口控制盒红石输出、ATP 红灯停车、慢车让快车、站台自动分配。
-- 岔路控制：调度台可地图选择 IR 轨道道岔节点并手动「直行」「转弯」「自动」；自动调度/运单列车接近岔路时按目标方向自动切岔，通过后恢复自动。
+- 岔路控制：道岔控制盒紧贴 IR 道岔分支轨道放置，走 IR 原生红石通道控制（有红石=转弯，无红石=直行）；调度台地图选点与自动路线均控制该盒子，右击可配置直行/转弯/自动（输出保留到下一次请求）。
+- 便携式调度台：手持右键直接打开调度台界面。
+- 热力自动控制：蒸汽机车锅炉气压/炉温/水量管理，柴油机车油温降功率与自动熄火冷却；热力保护只输出状态，由速度环统一执行油门/制动，不再互相覆盖。
 - 区间占用自动限速：前方闭塞区间被其它列车占用或预约时，自动调度列车限速降低到配置值（默认 25 km/h，可配置/禁用）。
 - 热力自动控制：蒸汽机车锅炉气压/炉温/水量管理，柴油机车油温降功率与自动熄火冷却。
 - 地图与停车改进：所有地图界面俯视渲染列车模型，进入地图默认以玩家为中心；按制动距离一次制动到位，热力保护与自动导航不再互相争抢油门/制动。
@@ -79,7 +81,9 @@ This repository is used **only for submitting Issues and obtaining official Rele
 - Dispatch Desk & Schedule Board: manual train control, route planning, automatic platform stops, cargo and fuel automation.
 - Platform Editor & Visual Map Picker: real terrain and track map with one-block white selection squares at the top-left of each range.
 - Block Sections & Auto Dispatch: signal/crossing redstone outputs, ATP stopping before red signals, slow-yields-to-fast scheduling, automatic platform assignment.
-- Switch Control: pick an IR track switch node on the map from the Dispatch Desk to force Straight / Turn / Auto; auto-dispatched/waybill trains switch turnouts automatically according to their target direction and return to Auto after passing.
+- Switch Control: a Switch Control Box placed against an IR switch branch track drives the turnout via IR's native redstone channel (powered = Turn, unpowered = Straight); the Dispatch Desk map picker and the automatic route control the box, right-click to configure Straight / Turn / Auto (output kept until the next request).
+- Portable Dispatch Desk: right-click while holding it to open the dispatch desk UI.
+- Thermal Automation: steam boiler pressure/temperature/water management; diesel temperature derating and automatic shutdown/cooling — thermal protection only outputs state and the speed governor applies throttle/brake uniformly, no more fighting.
 - Automatic Section Occupancy Speed Limit: when a block section ahead is occupied or reserved by another train, the auto-dispatched train's speed limit is reduced to a configurable value (default 25 km/h, can be disabled).
 - Thermal Automation: steam boiler pressure/temperature/water management; diesel temperature derating and automatic shutdown/cooling.
 - Map & Stopping Improvements: all map screens render train models top-down and open centered on the player; braking-distance one-shot stops; thermal protection and auto navigation no longer fight over throttle/brake.

@@ -1,5 +1,23 @@
 # Changelog / 更新日志
 
+## v0.2.3
+
+### 中文
+- 新增道岔控制盒：紧贴 IR 道岔分支轨道方块放置，通过红石 15 走 IR 原生通道控制道岔（有红石=转弯，无红石=直行）；放置时会校验相邻 IR 轨道及其道岔归属，无效放置自动退回。
+- 道岔控制盒三种模式：直行（无红石）/ 转弯（红石 15）/ 自动（由自动路线翻转红石，输出保留到下一次请求）；右击方块打开配置 GUI，控制需 OP 权限等级 2。
+- 调度台岔路控制与地图选点改为选择道岔控制盒；选中后可用「直行」「转弯」「自动」按钮控制，并显示模式与红石输出状态；控制时自动清除 IR 道岔旧的强制状态（switchForced=NONE），保证红石通道生效。
+- 自动路线岔路控制改为翻转道岔控制盒红石输出，不再直接写 IR 强制状态；接近分岔点 16 格内锁定已选方向，通过后红石保留到下一次请求。
+- 新增便携式调度台物品：手持右键直接打开调度台界面（与放置式调度台同一 UI）。
+- 修复油温与节流阀打架：热力保护只输出状态（停车/油门上限/滑行），由速度环作为油门与制动的唯一写入者统一执行；高温降功率阶段不再先加油再压回，140~142°C 只收油门滑行、不额外制动，142°C 自动熄火冷却、105°C 自动重启，全局热力保护同样覆盖。
+
+### English
+- Added the Switch Control Box: place it against an IR switch branch track block and it drives the turnout through IR's native redstone channel (powered = TURN, unpowered = STRAIGHT). Placement validates the adjacent IR rail and its switch membership; invalid placements are reverted automatically.
+- Three modes for the box: Straight (no redstone) / Turn (redstone 15) / Auto (the automatic route flips the redstone; the output is kept until the next request). Right-click the block to open its config GUI; control requires OP level 2.
+- Dispatch Desk switch control and map picking now target Switch Control Boxes instead of IR switch nodes, with Straight/Turn/Auto buttons and mode/redstone status shown; controlling clears the IR switch's old forced state (switchForced=NONE) so the redstone channel takes effect.
+- Automatic route switch control now flips the box's redstone output instead of writing IR forced states directly; the chosen direction is locked within 16 blocks of the junction and the output is kept until the next request after passing.
+- Added the Portable Dispatch Desk item: right-click while holding it to open the dispatch desk UI (same screen as the placed block).
+- Fixed oil temperature fighting the throttle: thermal protection now only outputs state (hold / throttle cap / coast) and the speed governor is the single writer for throttle and brake; the derate stage no longer raises throttle only to clamp it back, 140~142°C cuts throttle and coasts without extra braking, ≥142°C shuts the engine down for cooling with auto-restart at 105°C, and global protection is covered as well.
+
 ## v0.2.2
 
 ### 中文
