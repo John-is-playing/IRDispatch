@@ -1,5 +1,19 @@
 # Changelog / 更新日志
 
+## v0.3.0
+
+### 中文
+- **修复关键缺陷：空挡加油门、点击「前往站台」无反应**。根因：v0.2.9 引入的「弯道方向容差」逻辑把方向锁定改为「只有明显反向才切换」，但 `lockedDir` 初始值为 0，初始状态永远进不了该分支，导致方向值恒为 0 → 需要的换向器恒为 0 → 列车一直保持空挡，同时油门逻辑照常执行，表现为「空挡加油门」且列车不动。
+- 修正方向初始化：路径模式下首次进入时立即按路径方向设定 `lockedDir`，后续仅在明显反向（dot < -0.3）时切换，兼顾弯道容差与正确初始化。
+- 增加安全保险：换向器实际未到位（仍为空挡或与目标方向相反）时**一律不给油门**，杜绝「空挡加油门」再次出现。
+- 移除 v0.2.9 引入的换向器调试日志（每 tick 刷屏）。
+
+### English
+- **Fixed a critical bug: throttle applied in neutral and "Go to Platform" doing nothing**. Root cause: the "curve direction tolerance" logic introduced in v0.2.9 changed direction locking to "only switch on clear reversal", but `lockedDir` starts at 0, so the initial state never entered that branch — the direction stayed 0, the required reverser stayed 0 (neutral), the train never left neutral while the throttle logic still ran, producing "throttle in neutral" with a stationary train.
+- Direction initialization fixed: in path mode the first tick sets `lockedDir` from the path direction, and it only switches afterwards on clear reversal (dot < -0.3), keeping both curve tolerance and correct initialization.
+- Added a safety guard: while the reverser is not actually in position (still neutral or opposite to the target direction) the throttle is **never applied**, preventing "throttle in neutral" from recurring.
+- Removed the reverser debug logging added in v0.2.9 (it spammed every tick).
+
 ## v0.2.9
 
 ### 中文
