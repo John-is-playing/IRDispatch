@@ -1,5 +1,15 @@
 # Changelog / 更新日志
 
+## v0.3.2
+
+### 中文
+- 发布产物改用混淆版本：jar 内的类名、方法名与字段名已重命名，字符串文案以密文形式存储，调试信息（行号表）已剥离；反编译无法再直接还原出可读源码。
+- 对外 jar 体积从约 278 KB 降至约 262 KB。
+
+### English
+- Releases now ship the obfuscated build: class, method and field names are renamed, string literals are stored encrypted, and debug info (line number tables) is stripped, so decompiling no longer yields readable source.
+- The published jar shrank from ~278 KB to ~262 KB.
+
 ## v0.3.1
 
 ### 中文
