@@ -1,5 +1,13 @@
 # Changelog / 更新日志
 
+## v0.3.4
+
+### 中文
+- 修复 v0.3.2 / v0.3.3 未混淆版启动即崩溃的问题（`NoSuchFieldError: IRON`）。根因是构建流程缺陷而非代码问题：自动构建分两次调用，第二次会重新生成 jar，把已重映射（SRG 名）的产物覆盖回未重映射状态，导致产物里引用 `Material.IRON`，而运行时该字段实为 `Material.field_151573_f`。现已合并为单次构建，并新增产物自检，未重映射的产物会直接导致构建失败。
+
+### English
+- Fixed the unobfuscated build of v0.3.2 / v0.3.3 crashing on launch with `NoSuchFieldError: IRON`. The cause was a build pipeline defect rather than a code issue: the automated build invoked Gradle twice, and the second invocation regenerated the jar, overwriting the already-remapped (SRG-named) artifact with an un-remapped one — so the artifact referenced `Material.IRON` while at runtime that field is `Material.field_151573_f`. The build is now a single invocation, and a new artifact self-check fails the build if an un-remapped artifact is produced.
+
 ## v0.3.3
 
 ### 中文
