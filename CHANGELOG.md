@@ -1,5 +1,13 @@
 # Changelog / 更新日志
 
+## v0.3.1
+
+### 中文
+- 新增 v0.3 纪念方块（「v0.3.0 纪念碑」）：基岩样式、不可破坏、无掉落，右击打开纪念页。
+
+### English
+- Added the v0.3 Memorial block ("v0.3.0 Memorial"): bedrock-styled, indestructible, drops nothing; right-click opens the memorial page.
+
 ## v0.3.0
 
 ### 中文
