@@ -1,5 +1,19 @@
 # Changelog / 更新日志
 
+## v0.3.6
+
+### 中文
+- 重构运行导航的方向判定，修复环线大弯道「一卡一卡」（油门与刹车来回交替）的问题。
+- 根因：旧实现用「实体朝向 vs 路径切线」的点积判断方向与逆行。在弯道上实体朝向并不总等于行进切线方向，导致方向判定反复翻转 → 制动与油门交替。
+- 现在：方向只在起步时按几何关系锁定一次，途中只跟随换向器实际状态，不再做朝向判断；弯道不再因此抖动。
+- 制动判定改为带锁存的滞回：进入制动区后不会在阈值附近来回穿越，消除「制动→巡航→制动」抖动。
+
+### English
+- Refactored the runtime navigation direction logic, fixing the "jerky" behaviour (throttle and brake alternating) on large curves of loop lines.
+- Root cause: the old implementation judged direction and wrong-way using a dot product between the entity's facing and the path tangent. On curves the entity facing does not always equal the travel tangent, so the direction judgement kept flipping → brake and throttle alternated.
+- Now: direction is locked once by geometry at start-up, then only follows the reverser's actual state; no facing-based judgement, so curves no longer cause jitter.
+- Braking now uses a latched hysteresis: once in the braking zone it no longer crosses the threshold back and forth, eliminating the brake→cruise→brake jitter.
+
 ## v0.3.5
 
 ### 中文
