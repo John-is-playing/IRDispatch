@@ -1,5 +1,21 @@
 # Changelog / 更新日志
 
+## v0.3.5
+
+### 中文
+- 修复环线 / 绕行线路上的减速甚至停车问题。根因是路径进度按"空间距离最近的节点"计算：在环线上，路径会绕回自身附近，列车可能匹配到路径上很靠后但空间上很近的节点，导致剩余里程骤减（被误判为快到站而减速停车）、路径方向取错（被误判为逆行而满制动停车）。
+- 路径进度改为**单调推进**：只允许沿路径前进，不会跳回；在进度附近的小窗口内搜索最近节点，避免整条路径的"空间最近"干扰。
+- 航点下标改为按路径进度推进，路径后半段的道岔切换与转车台对齐动作现在能正常触发（此前依赖"速度环判定到达中间航点"，而按剩余里程制动时该判定不会触发）。
+- 转车台对齐改为在列车接近并停稳时启动（进入 30 格范围且速度接近 0 时请求旋转到下一路径方向），不再依赖中间航点判定。
+- 无法到达判定改用**路径剩余里程**（单调递减），直线距离判定在环线/绕行线路上会误报。
+
+### English
+- Fixed slowdowns and stops on loop / detour layouts. The root cause was that path progress was computed from the *spatially nearest* node: on a loop the path comes back near itself, so the train could match a node far along the path but spatially close, making the remaining distance collapse (mistaken for "nearly arrived" → decelerate to a stop) and yielding a wrong path direction (mistaken for wrong-way → full brake stop).
+- Path progress is now **monotonic**: it only moves forward along the path, and the nearest node is searched in a small window around the current progress so a spatially-close node elsewhere on the path cannot interfere.
+- The waypoint index now follows path progress, so switch changes and turntable alignment in the latter half of the route fire correctly (previously they depended on the speed governor reporting arrival at an intermediate waypoint, which no longer happens when braking by remaining distance).
+- Turntable alignment is now requested when the train is close and stopped (within 30 blocks at near-zero speed), rotating it to the next path direction, instead of relying on intermediate-waypoint arrival.
+- Unreachable detection now uses **path remaining distance** (monotonically decreasing); straight-line distance produced false positives on loop / detour layouts.
+
 ## v0.3.4
 
 ### 中文
