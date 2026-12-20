@@ -1,5 +1,15 @@
 # Changelog / 更新日志
 
+## v0.3.3
+
+### 中文
+- 修复 v0.3.2 混淆版无法启动的问题：混淆规则误将 Minecraft API 的 override 方法改名，导致父类默认实现被调用（表现为启动即崩溃「Cannot set property PropertyBool」）。现改为保留所有 public/protected 方法名，仅混淆类名、字段名与私有方法。
+- 修复后已验证：`createBlockState` / `getMetaFromState` / `onBlockActivated` / `fromBytes` / `toBytes` / `onMessage` / `readFromNBT` 等覆盖方法在混淆产物中均保持原名。
+
+### English
+- Fixed the v0.3.2 obfuscated build failing to start: the obfuscation rules renamed Minecraft API override methods, so the base class default implementations were called instead (crash on launch with "Cannot set property PropertyBool"). Public and protected method names are now preserved; only class names, field names and private methods are obfuscated.
+- Verified after the fix: `createBlockState` / `getMetaFromState` / `onBlockActivated` / `fromBytes` / `toBytes` / `onMessage` / `readFromNBT` and other overrides keep their original names in the obfuscated artifact.
+
 ## v0.3.2
 
 ### 中文
