@@ -1,5 +1,17 @@
 # Changelog / 更新日志
 
+## v0.3.8
+
+### 中文
+- 修复停站「一步一步往前蹭」的问题。根因：近站区用「蠕行目标速度下限 2 km/h + 油门 0.01/tick 渐进 + 制动锁存」三者叠加，列车迟迟不动、顿挫前进。现在近站区改为连续制动曲线：按「恰好能在剩余距离内停稳」所需减速度连续给制动，速度越高制动越强、越低越弱，自然减速到停。
+- 回退 v0.3.7 引入的错误高度判定：`RailInfo.getTrackHeight()` 返回的是轨道模型中 RAIL 组的 Y 最大值（每种轨道类型的常量），不是摆放后的世界高度，无法区分不同高度的轨道，且与采样点相对增量混用会污染缝合判定。高度判定改回方块坐标 y，阈值 1.2 格；连续渐变爬坡仍会缝合（斜坡自然打通），真正的跨线高度差大不缝合。
+- 远站巡航油门步进从 0.01 提到 0.02 起步（按档位取整），消除起步「蹭」。
+
+### English
+- Fixed stations being approached "step by step" (jerky creep). Root cause: the near-station zone combined a 2 km/h creep-speed floor, a 0.01/tick throttle ramp and a brake latch, so the train lingered then lurched forward. The near-station zone now uses a continuous braking curve: braking force is set continuously from the deceleration needed to stop exactly within the remaining distance — stronger when faster, weaker when slower — easing smoothly to a stop.
+- Reverted the incorrect height check introduced in v0.3.7: `RailInfo.getTrackHeight()` returns the max Y of the RAIL group in the track model (a per-track-type constant), not the placed world height, so it cannot distinguish tracks at different heights, and mixing it with sample-point relative deltas corrupted the stitching check. Height checking is back to block-coordinate Y with a 1.2-block threshold; continuous gradient slopes still stitch (slopes stay connected), while real grade crossings with a large height difference do not.
+- Far-zone cruise throttle step raised from 0.01 to 0.02 (rounded to notches), removing the start-up "creep".
+
 ## v0.3.7
 
 ### 中文
