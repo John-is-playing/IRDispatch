@@ -1,5 +1,15 @@
 # Changelog / 更新日志
 
+## v0.3.9
+
+### 中文
+- 修复「斜坡/弯道前减速、通过时反而正常」的问题。根因与坡度、弯道无关：速度环的规划减速度写死为 0.5 m/s²（过小），使 `requiredBrakeDist = v²/(2a)` 在 80 km/h 时达 494 米，强制制动区（×1.1）覆盖 543 米 —— 整段线路通常几百米，于是全程都在「强制至少 50% 制动」里，表现为一直减速。
+- 规划减速度改为真实量级 1.0 m/s²：80 km/h 时所需制动距离约 247 米、强制制动区约 272 米，巡航时剩余距离通常大于此值 → 不再全程强制制动 → 正常加速到限速；只有进站前最后一段才触发减速（正确的制动逻辑）。
+
+### English
+- Fixed "slowing before ramps/curves, normal while passing through". The cause is unrelated to gradients or curves: the speed governor hardcoded a planned deceleration of 0.5 m/s² (too small), so `requiredBrakeDist = v²/(2a)` reached 494 m at 80 km/h and the forced-braking zone (×1.1) covered 543 m — a whole route is typically only a few hundred metres, so the train spent the entire run in "forced at least 50% braking", appearing to decelerate constantly.
+- Planned deceleration is now a realistic 1.0 m/s²: at 80 km/h the required braking distance is about 247 m and the forced-braking zone about 272 m; during cruise the remaining distance is usually larger, so the train no longer brakes constantly and accelerates normally to the limit — only the final approach before a station triggers deceleration (correct braking logic).
+
 ## v0.3.8
 
 ### 中文
