@@ -1,5 +1,15 @@
 # Changelog / 更新日志
 
+## v0.2.9
+
+### 中文
+- 修复弯道行驶振荡：旧版在弯道上每 tick 都按路径方向重新锁定 `lockedDir`，导致方向频繁切换（+1/-1），触发"逆行判断"→刹车→松刹→再加速的循环；改为**弯道容差**——只有路径方向与车头朝向明显反向（dot < -0.3，约 108° 以上）才切换方向，否则保持当前锁定，避免弯道误刹。
+- 逆行判断同样加入容差：路径模式下只有 dot < -0.3 才视为逆行，允许 ~72° 的方向偏差（弯道正常转向范围）。
+
+### English
+- Fixed oscillation on curved track: the old version re-locked `lockedDir` every tick based on path direction, causing frequent direction flips (+1/-1) on curves, triggering "wrong-way detection" → brake → release → accelerate cycles; now uses **curve tolerance** — direction only switches when path direction is clearly opposite to heading (dot < -0.3, ~108° or more), otherwise keeps current lock to avoid false braking on curves.
+- Wrong-way detection also uses tolerance: in path mode, only dot < -0.3 counts as wrong-way, allowing ~72° direction deviation (normal curve turning range).
+
 ## v0.2.8
 
 ### 中文
