@@ -1,5 +1,17 @@
 # Changelog / 更新日志
 
+## v0.3.10
+
+### 中文
+- 修复长线路「发车即报无法规划铁路路径 / 没有已加载轨道」并伴随卡顿的问题。根因：寻路失败时会在主线程里跑一个最多 40 轮的阻塞循环，每轮强制重建线路网（全量扫描已加载轨道方块 + 采样 + 缝合），长线路目标在几百米外、区块尚未加载时会卡死主线程数秒；而区块强制加载是 Forge 异步步生效，阻塞循环等不到区块真正加载就放弃，于是线路网里始终没有目标附近的轨道，重试 250 tick 后报错停车。
+- 现在寻路改为非阻塞：单次尝试失败只请求走廊区块强制加载，真正的重试交给每 tick 的重试分支（最多 250 tick，约 12.5 秒），期间不阻塞主线程，区块加载完成后自动寻路成功。
+- 修复短距离/低速下依旧刹车的问题：近站制动的安全系数从 1.25 降到 1.05（只留少量余量），制动更柔和、更接近「恰好停稳」，不再一进入近站区就满制动。
+
+### English
+- Fixed long routes failing to depart with "cannot plan railway path / no loaded tracks", accompanied by lag. Root cause: on a pathfinding failure the code ran a blocking loop of up to 40 rounds on the main thread, each round force-rebuilding the rail network (full scan of loaded track tiles + sampling + stitching). For long routes whose target is hundreds of blocks away with chunks not yet loaded, this froze the main thread for seconds; and since forced chunk loading takes effect asynchronously in Forge, the blocking loop gave up before chunks actually loaded, so the rail network never contained tracks near the target — after 250 retry ticks it aborted with the error.
+- Pathfinding is now non-blocking: a single failed attempt only requests forced loading of the corridor chunks, and the real retry is handled by the per-tick retry branch (up to 250 ticks, about 12.5 seconds) without blocking the main thread; once chunks load, pathfinding succeeds automatically.
+- Fixed braking that still triggered at short distance / low speed: the near-station braking safety margin was reduced from 1.25 to 1.05 (just a small reserve), making braking gentler and closer to "stopping exactly", no longer full braking as soon as the near-station zone is entered.
+
 ## v0.3.9
 
 ### 中文
