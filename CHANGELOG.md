@@ -1,5 +1,19 @@
 # Changelog / 更新日志
 
+## v0.3.7
+
+### 中文
+- 导航新增真实轨面高度判定，解决不同高度交叉但不相连的轨道被误连的问题。
+- 轨道节点现在携带 IR 自己的真实轨面高度（`RailInfo.getTrackHeight()`，来自 `TrackModel.getHeight()`），而不是方块坐标。同一位置不同轨道类型高度不同也能区分。
+- 跨段缝合改用「真实轨面高度差 + 局部连续性」判定：高度差超过 1.2 米视为真正的跨线，不缝合；连续渐变爬坡的相邻轨道高度差小，仍会缝合（斜坡轨道自然打通，列车可沿斜坡上下）。
+- 斜坡 / 立交场景下导航不再把上下两层轨道当成同一条线路。
+
+### English
+- Added true rail-surface height to navigation, fixing disconnected tracks at different heights being wrongly joined.
+- Rail nodes now carry IR's own true rail-surface height (`RailInfo.getTrackHeight()`, from `TrackModel.getHeight()`) instead of block coordinates, so even the same location with different track types can be distinguished.
+- Cross-segment stitching now uses "true rail-surface height difference + local continuity": a height difference over 1.2 m is treated as a real grade crossing and not stitched; adjacent tracks on a continuous gradient slope have small height differences and are still stitched (slopes stay connected, trains can climb up and down).
+- Navigation no longer treats two layers as one line on slope / grade-crossing layouts.
+
 ## v0.3.6
 
 ### 中文
