@@ -1,5 +1,15 @@
 # Changelog / 更新日志
 
+## v0.2.8
+
+### 中文
+- 渐进式区块加载：寻路失败时加载**3 格宽走廊**（覆盖左右各 1 格，应对弯道可能偏离直线的情况），而非只加载中心直线；重试窗口从 5 秒（100 tick）扩大到 **12.5 秒（250 tick）**，给远距离或复杂地形更多加载时间。
+- 失败提示优化：重试超限后不再只报"无法规划铁路路径"，改为明确提示玩家"请检查目标站台附近区块是否已加载，或手动加载后方区块后重试"，方便玩家排查。
+
+### English
+- Progressive chunk loading: when route planning fails, chunks along a **3-block-wide corridor** are force-loaded (covering ±1 block left/right to handle curved tracks that deviate from the straight line), instead of only the center line; retry window expanded from 5 seconds (100 ticks) to **12.5 seconds (250 ticks)**, giving more time for distant targets or complex terrain.
+- Improved failure message: when retries are exhausted, the error now explicitly tells the player "please check whether chunks near the target platform are loaded, or manually load chunks ahead and retry", making it easier to troubleshoot.
+
 ## v0.2.7
 
 ### 中文
