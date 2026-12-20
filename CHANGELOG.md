@@ -1,5 +1,17 @@
 # Changelog / 更新日志
 
+## v0.2.7
+
+### 中文
+- 修复「附近没有已加载的 IR 轨道」反复出现的问题：寻路失败不再立即报错取消，改为**跨 tick 自动重试**（最多 5 秒），重试期间沿直线走廊强制加载区块并持续重建线路网；寻路成功后加载**整条路径**的区块（不再只加载前方两个航点），确保列车全程都有轨道数据。
+- 重写制动逻辑：去掉「进入制动距离即满制动锁存直到停稳」，改为**按物理需求渐进制动**——所需减速度与最大减速度之比决定制动力，每 tick 平滑过渡；制动缓解也平滑进行，消除「突然全制动→停车→松刹→前蹭」的振荡循环。
+- 强制停车区（距离 ≤1.8 格）仍保持满制动；热力保护与到达判定优先级不变。
+
+### English
+- Fixed the recurring "no loaded IR track nearby" error: route planning failures no longer abort immediately — they now **retry automatically across ticks** (up to 5 seconds), force-loading chunks along the straight-line corridor and rebuilding the rail network while waiting; after a successful plan, chunks along the **entire route** are force-loaded (not just the next two waypoints), so the train always has track data.
+- Reworked braking: removed the "full-brake latch until stopped" behavior, replaced with **physics-based progressive braking** — brake force is proportional to the deceleration needed vs. maximum deceleration, smoothed each tick; brake release is also gradual, eliminating the "sudden full brake → stop → release → creep forward" oscillation.
+- The hard-stop zone (distance ≤1.8 blocks) still applies full brake; thermal protection and arrival detection keep their priority.
+
 ## v0.2.5
 
 ### 中文
