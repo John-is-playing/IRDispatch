@@ -1,5 +1,23 @@
 # Changelog / 更新日志
 
+## v0.4.0
+
+### 中文
+- 新增虚拟列车系统（调试辅助）：纯数据列车不生成 MC 实体，自带接近真实的运动学模型（功率牵引、坡道阻力、曲线阻力、黏着极限、制动效率），沿 RailNet 路径自主运行。用于自动复现导航/调度问题（弯道减速、停站蹭行、无法到达等），无需手动驾驶。
+- 虚拟列车三种创建方式：指令 `/irdispatch vtrain create`、调度台 GUI 按钮、配置文件批量条目（启动自动创建）。
+- 指标采集：每 20 tick 输出速度/加速度/制动/剩余里程到日志，异常自动标记（速度突变/制动抖动/长时间停滞），便于定位导航缺陷。
+- 地图标记：隐形虚拟列车在地图选点器/站台编辑器中以黄色菱形 + 车次号可见（配置 `renderVisible=true` 时切换为 IR 模型渲染，本期暂未接入，留作后续）。
+- 新增版本专属纪念碑系统：每个小版本（v[x].y）有专属纪念碑，连续点击开发者面板纪念页标题 5 次解锁并授予纪念方块；子版本专属（v0.3.x 只能获取 v0.3 纪念碑，v0.4.x 只能获取 v0.4，跨版本不可获取）；解锁状态持久化到存档。
+- 新增大版本升级提示：进入旧版本存档时自动提示"感谢从 x.y.z 版本一路支持的你~我们会继续加油的！本版本：x.y.z"（仅大版本 x.y.0 触发，每存档提示一次）。
+
+### English
+- Added the virtual train system (debug aid): data-only trains that spawn no MC entity, with a near-real kinematic model (power traction, grade resistance, curve resistance, adhesion limit, brake efficiency) running autonomously along RailNet paths. Used to automatically reproduce navigation/scheduling issues (curve slowdowns, station creep, unreachable targets) without manual driving.
+- Three creation methods for virtual trains: command `/irdispatch vtrain create`, dispatch desk GUI button, and config batch entries (auto-created at startup).
+- Metrics collection: speed/acceleration/brake/remaining distance logged every 20 ticks, with automatic anomaly flags (speed jumps / brake flicker / long stalls) to help locate navigation defects.
+- Map markers: invisible virtual trains appear as yellow diamonds + train number in the map picker / platform editor (config `renderVisible=true` switches to IR model rendering, deferred to a follow-up).
+- Added version-specific memorial system: each minor version (v[x].y) has its own memorial; click the developer panel memorial title 5 times to unlock and receive the memorial block; sub-version exclusive (v0.3.x can only get the v0.3 memorial, v0.4.x only v0.4, cross-version not obtainable); unlock state persisted per save.
+- Added major-version upgrade notification: entering an old-save world shows "Thanks for supporting us since version x.y.z~ we'll keep pushing! Current version: x.y.z" (only on major releases x.y.0, once per save).
+
 ## v0.3.10
 
 ### 中文
