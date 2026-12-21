@@ -1,5 +1,21 @@
 # Changelog / 更新日志
 
+## v0.4.1
+
+### 中文
+- 新增本地远程控制服务器（调试工具，默认关闭）：从外部（网络 / 脚本 / 指针）通过 HTTP 控制游戏端中的真实 IR 列车与调度表，让真实物理模拟可以被外部驱动，不依赖虚拟列车模型是否准确。单人、多人均可。
+- 协议：`POST /cmd`，JSON 命令；命令在主线程执行（线程安全），外部线程只负责收发。
+- 支持命令：`ping`、`list_trains`、`train_status`、`control`（油门/制动/换向等）、`goto`（前往站台）、`cancel`、调度表 CRUD（`waybill_*`）、虚拟列车（`vtrain_*`）。
+- 安全约束（默认全部关闭，需显式开启）：配置 `remoteControl.enabled=true` 才启动监听；默认仅绑定 127.0.0.1（本机）；可选令牌校验；指令 `/irdispatch remote on|off|status` 运行时启停。
+- 新增虚拟列车使用教程（Wiki）：三种创建方式（指令 / GUI / 配置批量）、指标日志解读、异常标记排查。
+
+### English
+- Added a local remote-control server (debug aid, disabled by default): control real IR trains and the schedule board in the game from outside (network / script / pointer) via HTTP, so the real physics simulation can be driven externally without relying on the virtual-train model being accurate. Works in singleplayer and multiplayer.
+- Protocol: `POST /cmd` with JSON commands; commands execute on the main thread (thread-safe), the external thread only sends/receives.
+- Supported commands: `ping`, `list_trains`, `train_status`, `control` (throttle/brake/reverser etc.), `goto` (go to platform), `cancel`, schedule CRUD (`waybill_*`), virtual trains (`vtrain_*`).
+- Security constraints (all disabled by default, must be explicitly enabled): config `remoteControl.enabled=true` to start listening; binds to 127.0.0.1 (loopback) by default; optional token check; command `/irdispatch remote on|off|status` for runtime toggling.
+- Added a virtual-train tutorial (Wiki): three creation methods (command / GUI / config batch), metrics-log interpretation, anomaly-flag troubleshooting.
+
 ## v0.4.0
 
 ### 中文
