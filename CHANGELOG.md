@@ -1,5 +1,15 @@
 # Changelog / 更新日志
 
+## v0.4.7
+
+### 中文
+- 道岔控制盒失效处理改为**停车等待**（替代 v0.4.6 的"跳过并继续"）：控制盒丢失或被手动固定为冲突方向时，拉满制动停车等待，**绝不放行未经设置的道岔**——杜绝"列车通过未设道岔"导致的调度错误（走错股道/脱轨）。控制盒补放或改回自动模式后，下一 tick 自动重新驱动并恢复行驶，无需重新指派任务。
+- 提示去重保留：同一列车同一道岔问题只广播一次；任务取消/重新指派时自动清除记录。
+
+### English
+- Switch Control Box failure handling changed to **stop-and-wait** (replacing v0.4.6's "skip and continue"): when a box is missing or manually fixed to a conflicting direction, the train applies full brake and waits — it **never proceeds through an unset turnout**, eliminating the dispatch error of "train passing through an unset switch" (wrong track / derailment). Once the box is replaced or set back to Auto mode, it is re-driven on the next tick and driving resumes without re-assigning the task.
+- Warning dedup retained: the same train + same switch issue is broadcast only once; records are cleared automatically on task cancel / re-assignment.
+
 ## v0.4.6
 
 ### 中文
