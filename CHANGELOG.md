@@ -1,5 +1,27 @@
 # Changelog / 更新日志
 
+## v0.4.3
+
+### 中文
+- 新增开放生态接口（远程控制服务器），让外部用户能围绕 IRDispatch 建自己的导航/调度系统，弥补闭源生态封堵：
+  - `get_railnet`：导出线路网拓扑（节点坐标 + 边列表，含道岔/转车台标记），外部可据此自建导航算法（A*/Dijkstra 等）。
+  - `plan_route`：用内置寻路算一条路径返回（不执行），外部可预览路径或改用自建算法。
+  - `execute_route`：用外部给定的节点路径执行前往站台任务（复用现有站台预约/占用处理/速度环机制）。
+  - `get_stations` / `get_platforms`：导出车站与站台几何数据（A/B 区间、停车点、容量、装卸/补给标记）。
+  - `get_events`：轮询事件（到站/任务取消/虚拟列车到达），外部可做事件驱动调度。
+- 事件采集接入调度引擎关键状态变化点（任务取消、列车到站、虚拟列车到站），滚动缓冲 256 条。
+- 修复构建编码问题：javadoc 注释里的 `A*/` 序列被 javac 当作注释结束符导致编译失败；同时 `gradle.properties` 强制 `file.encoding=UTF-8` 避免本机 GBK 默认编码误读中文源码。
+
+### English
+- Added open-ecosystem interfaces (remote-control server) so external users can build their own navigation/scheduling systems around IRDispatch, compensating for the closed-source ecosystem lock-in:
+  - `get_railnet`: export the rail-network topology (node coordinates + edge list with switch/turntable markers) so external users can build their own navigation algorithms (A*/Dijkstra etc.).
+  - `plan_route`: compute a route with the built-in pathfinder and return it (without executing) so external users can preview routes or use their own algorithm.
+  - `execute_route`: execute a go-to-platform task using an externally supplied node path (reusing the existing platform reservation/occupancy/speed-governor machinery).
+  - `get_stations` / `get_platforms`: export station and platform geometry (A/B regions, stop points, capacity, cargo/fuel flags).
+  - `get_events`: poll events (arrival / task abort / virtual-train arrival) so external users can build event-driven scheduling.
+- Event collection wired into key scheduler state-change points (task abort, train arrival, virtual-train arrival), rolling buffer of 256 entries.
+- Fixed a build encoding issue: the `A*/` sequence inside a javadoc comment was treated by javac as the comment terminator, causing compilation failure; also `gradle.properties` now forces `file.encoding=UTF-8` to avoid the local GBK default encoding misreading Chinese source.
+
 ## v0.4.2
 
 ### 中文
