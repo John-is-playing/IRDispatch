@@ -1,5 +1,15 @@
 # Changelog / 更新日志
 
+## v0.4.4
+
+### 中文
+- 修复真实列车在弯道前无故减速/刹车的问题。根因：速度环在"路径剩余里程不可用"（寻路待重试、红灯信号分支）时回退到**直线距离**，弯道几何会让直线距离非线性突变（弯道内侧骤减），跌破强制制动阈值（约 136 米 @80 km/h）即误触发至少 50% 刹车；弯道过后距离恢复但制动锁存未释放，表现为持续减速。
+- 修复：直线距离兜底加**单调约束**——距离只允许因真实前进而减小（每 tick 最多减一个与当前速度成正比的步长），不允许因几何突变骤减；目标切换时自动重置。路径剩余里程（沿轨道累加）不受影响。
+
+### English
+- Fixed real trains decelerating/braking without cause before curves. Root cause: when "path remaining distance" is unavailable (pathfinding retry pending, red-signal branch), the speed governor falls back to **straight-line distance**; curve geometry makes straight-line distance change non-linearly (sudden drops on the inside of a curve), which can fall below the forced-braking threshold (~136 m @ 80 km/h) and falsely trigger at least 50% braking; after the curve the distance recovers but the braking latch is not released, causing sustained deceleration.
+- Fix: the straight-line fallback now has a **monotonic constraint** — distance may only decrease due to real forward progress (per tick at most a step proportional to current speed), never due to geometric sudden drops; reset automatically when the target changes. Path remaining distance (accumulated along track) is unaffected.
+
 ## v0.4.3
 
 ### 中文
