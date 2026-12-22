@@ -1,5 +1,17 @@
 # Changelog / 更新日志
 
+## v0.4.6
+
+### 中文
+- 修复"找不到道岔控制盒后急刹、任务取消且无法恢复"的问题：控制盒丢失/被手动固定不再取消任务，改为**提示一次并跳过该道岔动作**，列车继续行驶；补放控制盒或改回自动模式后，下一 tick 自动重新驱动，无需重新指派任务。
+- 修复"急刹后点击前往站台无效"的问题：重新指派（assign/assignWithRoute/startWaybill）时清除上一任务的残留状态——速度环锁定方向、满制动残留、控制盒提示去重记录。此前急刹留下的满制动会把新任务锁住，表现为点击无反应。
+- 提示去重：同一列车同一道岔问题只广播一次，避免每 tick 刷屏；任务取消/重新指派时自动清除记录。
+
+### English
+- Fixed "hard-brake and unrecoverable task cancellation when a Switch Control Box is missing": a missing or manually-fixed box no longer cancels the task — it **warns once and skips that switch action**, letting the train continue; once the box is replaced or set back to Auto mode, it is re-driven on the next tick without re-assigning the task.
+- Fixed "clicking Go-to-Platform has no effect after a hard brake": re-assignment (assign/assignWithRoute/startWaybill) now clears the previous task's residual state — speed-governor locked direction, residual full brake, and box-warning dedup records. Previously the full brake left by the abort locked the new task, making the click appear to do nothing.
+- Warning dedup: the same train + same switch issue is broadcast only once (no per-tick spam); records are cleared automatically on task cancel / re-assignment.
+
 ## v0.4.5
 
 ### 中文
