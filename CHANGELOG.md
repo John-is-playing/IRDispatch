@@ -1,5 +1,23 @@
 # Changelog / 更新日志
 
+## v0.4.5
+
+### 中文
+- 速度环重构为 MTR 式速度剖面，根治"弯道/区间无故减速刹车"与"松刹→加油→再刹"摆动：
+  - **全力加速**：未到限速且不在制动区时油门直接拉满，尽快加速到线路限速/车辆极速（旧实现按滞回量渐进加油，迟迟达不到限速）。
+  - **进站连续制动**：进入制动区（剩余里程 ≤ 当前速度所需制动距离 v²/(2d)）后，油门 0，按"恰好能在剩余里程内停稳"所需减速度连续给制动；速度越高/剩余越短制动越强，自然减速到停，无停顿、无摆动。
+  - **越站策略**：线路太短来不及减速时所需减速度会超过可用减速度，制动自然拉满（允许冲过停车点，停稳后折返对位）——对标 MTR。
+  - **移除旧机制**：删除"强制制动区（至少 50% 刹车）"与"制动锁存"（二者是刹车抖动的根因：距离在阈值附近穿越→锁存不释放→持续减速）。
+- 超速保护保留：实际速度超过限速 + 滞回时收油门滑行（防下坡/顺风超速），但不主动制动。
+
+### English
+- Speed governor refactored to an MTR-style speed profile, fundamentally fixing "unjustified deceleration/braking on curves/sections" and the "release-brake → accelerate → brake-again" oscillation:
+  - **Full acceleration**: when below the speed limit and not in the braking zone, throttle goes straight to full, reaching the line speed / vehicle top speed as fast as possible (the old implementation accelerated incrementally with hysteresis and rarely reached the limit).
+- **Continuous station braking**: once in the braking zone (remaining distance ≤ the braking distance v²/(2d) for the current speed), throttle is 0 and braking is applied continuously at the deceleration needed to stop exactly within the remaining distance; the higher the speed / the shorter the distance, the stronger the brake — decelerating naturally to a stop with no pause and no oscillation.
+  - **Overshoot strategy**: when the line is too short to decelerate in time, the required deceleration exceeds what is available and braking naturally goes to full (allowing overshooting the stop point, then reversing back once stopped) — matching MTR.
+  - **Removed old mechanisms**: the "forced braking zone (at least 50% brake)" and the "brake latch" are gone (these were the root cause of brake oscillation: distance crossing the threshold → latch not released → sustained deceleration).
+- Overspeed protection retained: when actual speed exceeds the limit + hysteresis, throttle is cut to coast (prevents downhill/tailwind overspeed) but no active braking.
+
 ## v0.4.4
 
 ### 中文
