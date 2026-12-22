@@ -1,5 +1,17 @@
 # Changelog / 更新日志
 
+## v0.4.2
+
+### 中文
+- 修复远程控制服务器命令返回 `timeout` 的问题。根因：旧实现把命令执行绑死在游戏 tick（`onWorldTick` 里 drain 队列），世界暂停（ESC 菜单 / 加载界面）时 tick 停止，队列永远不被消费，命令超时。
+- 现在命令执行脱离游戏 tick：读命令（ping / list_trains / train_status / waybill_list / vtrain_list）在连接线程直接执行；写命令（control / goto / cancel / waybill_* 写操作等）经 `MinecraftServer.addScheduledTask` 分发到主线程 —— 该队列由服务器主循环消费，**不依赖世界 tick**，世界暂停时也能执行。
+- 移除旧的 tick 队列（`ConcurrentLinkedQueue` + `drainQueue` 空实现保留兼容）。
+
+### English
+- Fixed the remote-control server returning `timeout` for commands. Root cause: the old implementation tied command execution to the game tick (draining a queue in `onWorldTick`); when the world is paused (ESC menu / loading screen) the tick stops, the queue is never consumed, and commands time out.
+- Command execution is now decoupled from the game tick: read commands (ping / list_trains / train_status / waybill_list / vtrain_list) run directly on the connection thread; write commands (control / goto / cancel / waybill_* writes, etc.) are dispatched to the main thread via `MinecraftServer.addScheduledTask` — that queue is consumed by the server main loop and does **not** depend on the world tick, so it works while the world is paused.
+- Removed the old tick queue (`ConcurrentLinkedQueue`; `drainQueue` kept as a no-op for compatibility).
+
 ## v0.4.1
 
 ### 中文
