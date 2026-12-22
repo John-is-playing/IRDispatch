@@ -1,5 +1,23 @@
 # Changelog / 更新日志
 
+## v0.4.8
+
+### 中文
+- 新增**反馈式制动控制**（A 方案）：速度环不再只发"开环制动指令"，而是读取 IR 原生真实物理量闭合控制环——
+  - **制动缸充风延迟补偿**：读 `getBrakePressure()`（IR 的 `SimulationState.brakePressure` 同步量，随充排风渐变）。长编组尾部充风慢，指令已满但缸压落后时额外加指令（差距越大补得越多，上限 +0.3），避免"指令满而实际制动力不足"导致制动距离偏长。
+  - **黏着上限（防滑保护）**：读 `slipCoefficient()`（天气修正黏着：干 0.5 / 雨 ×0.6 / 雪 ×0.4），制动指令比例不超过黏着极限（adhesion/0.5），防止超越黏着抱死滑行（擦伤轨面、制动距离剧增）。
+  - **滑行保护**：读 `isSliding()`（IR 原生车轮滑行标记），检测到滑行时立即缓解制动（×0.4），滑行驶消后逐步恢复指令（+0.05/tick），避免抱死擦伤与反复满制动。
+- 长编组适配：缸压补偿天然覆盖长编组充风延迟（尾部缸压落后越多，补偿越强）；黏着/滑行保护对整列编组生效。
+- 与 IR 原生物理**零冲突**：只读 IR 状态做补偿，不自建延迟/滑行模型，不覆盖 IR 的 `SimulationState`。
+
+### English
+- Added **feedback-based brake control** (Option A): the speed governor no longer only issues "open-loop brake commands" — it reads IR's native physical state to close the control loop:
+  - **Brake-cylinder charge-lag compensation**: reads `getBrakePressure()` (IR's `SimulationState.brakePressure` sync value, which ramps with charge/exhaust). On long consists the rear cars charge slowly; when the command is full but cylinder pressure lags, extra command is added (more gap → more boost, capped at +0.3), avoiding "command full but actual brake force insufficient" leading to longer braking distance.
+  - **Adhesion ceiling (anti-skid)**: reads `slipCoefficient()` (weather-modified adhesion: dry 0.5 / rain ×0.6 / snow ×0.4); brake command ratio is capped at the adhesion limit (adhesion/0.5) to prevent exceeding adhesion and locking wheels into a slide (rail scuffing, dramatically longer braking distance).
+  - **Slide protection**: reads `isSliding()` (IR's native wheel-slide flag); when a slide is detected, braking is immediately released (×0.4), then the command is gradually restored after the slide clears (+0.05/tick), avoiding wheel lock-up scuffing and repeated full braking.
+- Long-consist adaptation: cylinder-pressure compensation inherently covers long-consist charge lag (the more the rear pressure lags, the stronger the boost); adhesion/slide protection applies to the whole consist.
+- **Zero conflict** with IR native physics: only reads IR state for compensation, does not build its own delay/slide model, does not override IR's `SimulationState`.
+
 ## v0.4.7
 
 ### 中文
