@@ -1,5 +1,17 @@
 # Changelog / 更新日志
 
+## v0.4.9
+
+### 中文
+- **道岔控制盒改为不完整方块（类似拉杆的细柱碰撞箱）**：列车模型从旁边经过不再撞碎道岔盒；道岔盒仍紧贴 IR 轨道方块（相邻），红石照常驱动道岔，只是物理碰撞体缩小到中心细柱。模型同步改为细柱渲染。
+- **道岔盒被破坏/删除/手动固定不再误触发停车等待**：IR 道岔无红石自然回落直行（SwitchState.NONE→STRAIGHT），放行走完即可，只提示一次"道岔按 IR 原生/固定方向通行"。补放控制盒或改回自动模式后，后续路径动作重新驱动。此前 v0.4.7 的"停车等待"会因玩家故意删除道岔盒而错误锁住列车。
+- **调度台界面布局修复**：底部按钮重排为清晰 4 行（任务控制/手动控制/岔路控制/虚拟列车），消除重叠与裁切；窗口加宽加高（420×250 → 470×286）；道岔盒/虚拟列车状态面板移到左侧列表下方空白区，不再压在底部按钮上。
+
+### English
+- **Switch Control Box changed to an incomplete block (lever-like thin-column collision box)**: train models passing by no longer break the box; the box still sits adjacent to the IR rail block so redstone still drives the turnout — only the physical collision body is shrunk to a central thin column. The model is updated to match the thin-column rendering.
+- **Deleting/breaking/manually-fixing the switch box no longer falsely triggers stop-and-wait**: an IR turnout with no redstone naturally falls back to straight (SwitchState.NONE→STRAIGHT), so the train simply passes through with a one-time notice "turnout passes in IR-native/fixed direction". Re-placing the box or switching back to Auto re-drives it. The previous v0.4.7 "stop-and-wait" wrongly locked the train when a player deliberately deleted the box.
+- **Dispatch Desk layout fixed**: bottom buttons rearranged into a clean 4 rows (task control / manual control / switch control / virtual train), eliminating overlap and clipping; window widened and enlarged (420×250 → 470×286); switch-box / virtual-train status panels moved to the blank area below the left train list, no longer sitting on top of the bottom buttons.
+
 ## v0.4.8
 
 ### 中文
