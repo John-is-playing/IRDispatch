@@ -1,5 +1,19 @@
 # Changelog / 更新日志
 
+## v0.4.11
+
+### 中文
+- 修复**区块加载看似无效**：线路网（RailNet）只扫描已加载区块的轨道，而它的缓存有效期为 600 tick（30 秒），**大于寻路重试窗口（250 tick / 12.5 秒）**——区块虽被强制加载，缓存却一直不失效，寻路始终看到"加载前"的旧拓扑，重试必然失败。
+  - 新强制加载区块时立即使线路网缓存失效（`RailNet.invalidate`）；
+  - 寻路重试时强制重建线路网（忽略缓存），确保看到刚加载的轨道。
+- 修复误报"轨道被破坏或改变"：原先一旦判定无进度就直接取消任务；现在先**重新寻路**（强制重建拓扑）——轨道被改动或区块刚加载导致旧路径失效时，重新寻路成功即可继续行驶；只有重新寻路也失败才判定为不可达并取消任务。
+
+### English
+- Fixed **chunk loading appearing ineffective**: the rail network (RailNet) only scans tracks in loaded chunks, and its cache TTL is 600 ticks (30 s) — **longer than the pathfinding retry window (250 ticks / 12.5 s)**. Chunks were force-loaded but the cache never invalidated, so pathfinding kept seeing the pre-load topology and retries always failed.
+  - Newly force-loaded chunks now immediately invalidate the rail network cache (`RailNet.invalidate`);
+  - Pathfinding retries now force a rebuild of the rail network (ignoring cache) so freshly loaded tracks are visible.
+- Fixed the false "track broken or changed" report: it previously cancelled the task as soon as no-progress was detected; now it **re-plans first** (forcing a topology rebuild) — when the track was changed or chunks were just loaded and the old path is stale, a successful re-plan lets the train continue; only if re-planning also fails is it treated as unreachable and the task cancelled.
+
 ## v0.4.10
 
 ### 中文
