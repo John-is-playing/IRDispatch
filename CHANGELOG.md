@@ -1,5 +1,19 @@
 # Changelog / 更新日志
 
+## v0.4.10
+
+### 中文
+- 新增**道岔配置器**（调度台「道岔配置」按钮）：管理道岔逻辑绑定——无需在世界上放置实体道岔控制盒方块。对准 IR 道岔节点点「绑定视线道岔」即可；列表显示全部绑定，可选中改模式（自动/直行/转弯）或解绑。
+- 调度引擎路径动作新增**逻辑绑定回退**：无实体控制盒时，直接驱动 IR 原生道岔 `setSwitchForced`（STRAIGHT/TURN），无需实体方块。解决"为了铁路线布置而破坏道岔盒方块被视为无效道岔寻路失败"。实体盒仍可用（红石优先），逻辑绑定是替代/回退。
+- 修复道岔控制盒缺失提示**刷屏**：去重键从 `wpIndex`（随 plan 重建变化）改为道岔主方块坐标（稳定），同一缺失盒只提示一次。
+- 绑定持久化到存档（`irdispatch_switch_bindings.dat`），重启/加载后保持。
+
+### English
+- Added a **switch configurator** (Dispatch Desk "道岔配置" button): manages logical switch bindings — no need to place a physical Switch Control Box block in the world. Aim at an IR switch node and click "Bind Viewed Switch"; the list shows all bindings, selectable to change mode (Auto/Straight/Turn) or unbind.
+- The dispatch engine's path actions now have a **logical-binding fallback**: when no physical control box exists, it drives the IR native turnout via `setSwitchForced` (STRAIGHT/TURN) directly, no entity block needed. This solves "breaking the switch box block for track layout being treated as an invalid switch causing pathfinding failure". Physical boxes still work (redstone priority); logical binding is the alternative/fallback.
+- Fixed switch-box-missing notice **spam**: the dedup key changed from `wpIndex` (varies across plan rebuilds) to the switch's main block coordinate (stable), so the same missing box is noticed only once.
+- Bindings persist to the save (`irdispatch_switch_bindings.dat`), kept across restart/load.
+
 ## v0.4.9
 
 ### 中文
