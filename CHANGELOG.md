@@ -1,5 +1,15 @@
 # Changelog / 更新日志
 
+## v0.4.12
+
+### 中文
+- 修复彩蛋纪念页（"What is vX.Y"）文字**溢出屏幕**：内容较长时文字会画到 GUI 之外。现在内容区按可视宽度自动折行，并用裁剪（scissor）绘制，只显示可视区域。
+- 纪念页新增**滚动翻页**：鼠标滚轮滚动（每次 3 行）、右下角「▲」「▼」按钮整屏翻页、左下角显示当前页码（如 "2/4 页 · 滚轮滚动"）。
+
+### English
+- Fixed the version memorial page ("What is vX.Y") text **overflowing the screen**: long content used to be drawn outside the GUI. The content area now auto-wraps to the visible width and is drawn with a scissor clip, showing only the visible region.
+- Added **scrolling / paging** to the memorial page: mouse wheel scrolling (3 lines per notch), "▲"/"▼" buttons for full-page turns in the bottom-right corner, and a page indicator (e.g. "page 2/4 · scroll with wheel") in the bottom-left.
+
 ## v0.4.11
 
 ### 中文
