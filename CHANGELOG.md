@@ -1,5 +1,15 @@
 # Changelog / 更新日志
 
+## v0.4.13
+
+### 中文
+- 修复**道岔配置器手动控制无效**（绑定/切方向后道岔没响应）。根因：绑定与模式变更只写 NBT 持久化、从不驱动世界，道岔实际状态不变。现在绑定与切方向**立即驱动 IR 原生道岔** `setSwitchForced`（直行/转弯即时生效，自动模式清除强制态交给自动路线）。
+- **道岔配置器改为独立物品**（"道岔配置器"，手持右键打开），不再作为调度台分页按钮——调度台界面已拥挤，配置器是低频工具，独立物品更顺手。调度台上的「道岔配置」按钮已移除。
+
+### English
+- Fixed **the switch configurator's manual control not taking effect** (switch didn't respond after binding / changing direction). Root cause: binding and mode changes only wrote NBT persistence and never drove the world, so the turnout's actual state was unchanged. Binding and direction changes now **immediately drive the IR native turnout** via `setSwitchForced` (straight/turn apply instantly; auto mode clears the forced state for the automatic route).
+- **The switch configurator is now a standalone item** (right-click while held to open), no longer a Dispatch Desk pagination button — the desk UI was already crowded, and the configurator is a low-frequency tool better suited to a dedicated item. The "道岔配置" button on the desk has been removed.
+
 ## v0.4.12
 
 ### 中文
