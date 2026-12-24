@@ -1,5 +1,15 @@
 # Changelog / 更新日志
 
+## v0.4.14
+
+### 中文
+- 修复**道岔转弯路径无法规划**（"未找到通往目标的铁路路径"）：寻路判定道岔是否受控时，只扫描世界里的实体道岔控制盒方块，**完全忽略了道岔配置器建立的逻辑绑定**——即使已绑定道岔，转弯支线仍被判为"无控制盒、不可通行"，导致经道岔转弯前往站台必然失败。现在逻辑绑定一并参与判定（实体盒优先，逻辑绑定补空缺）。
+- 修复远程控制接口 `get_railnet` 崩溃（NullPointerException）：拓扑快照给原始数值字段传了空值导致装箱异常，现改用 0 表示"无"。
+
+### English
+- Fixed **turnout paths failing to plan** ("no route found to target"): when deciding whether a turnout is controllable, pathfinding only scanned physical Switch Control Box blocks in the world and **completely ignored logical bindings created by the switch configurator** — so even with a bound turnout, the turn branch was still judged "uncontrolled, not passable", making any trip requiring a turn fail to plan. Logical bindings now participate in the decision (physical boxes take priority, logical bindings fill the gaps).
+- Fixed a crash (NullPointerException) in the remote control `get_railnet` endpoint: the topology snapshot passed a null value into a primitive numeric field, causing a boxing exception; it now uses 0 to mean "none".
+
 ## v0.4.13
 
 ### 中文
