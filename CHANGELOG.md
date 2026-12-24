@@ -1,5 +1,17 @@
 # Changelog / 更新日志
 
+## v0.4.15
+
+### 中文
+- **道岔逻辑重做**：现在世界里只有「道岔控制盒」这一种道岔控制手段，全部由新增的**道岔盒管理器**统一登记与驱动。调度引擎不再直接驱动 IR 原生道岔，只通过道岔盒输出红石信号（有红石=转弯，无红石=直行）控制道岔。
+- **移除逻辑绑定**：删除"道岔配置器"物品及其界面、逻辑绑定注册表——不再需要（也不允许）在无实体盒的情况下绑定 IR 道岔。寻路与路径动作只认实体道岔盒；被手动固定的盒尊重手动控制，缺失的盒按 IR 原生状态通行并提示补放。
+- 道岔盒的使用方式不变：紧贴 IR 道岔分支轨道放置，右击配置直行 / 转弯 / 自动；自动模式由自动路线翻转红石。
+
+### English
+- **Turnout logic reworked**: the world now has only one kind of turnout control — the **Switch Control Box**, all managed by the new **Switch Box Manager**. The dispatch engine no longer drives the IR native turnout directly; it controls turnouts only through the box's redstone output (powered = turn, unpowered = straight).
+- **Logical bindings removed**: the "Switch Configurator" item and its GUI, plus the logical-binding registry are gone — binding an IR turnout without a physical box is no longer supported (or allowed). Pathfinding and route actions now recognize physical boxes only; manually fixed boxes are respected, and a missing box lets the turnout pass in its IR native state with a hint to place one.
+- Switch Control Box usage is unchanged: place it next to an IR turnout branch track, right-click to set straight / turn / auto; auto mode has its redstone flipped by the automatic route.
+
 ## v0.4.14
 
 ### 中文
