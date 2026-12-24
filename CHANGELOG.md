@@ -1,5 +1,15 @@
 # Changelog / 更新日志
 
+## v0.4.16
+
+### 中文
+- 修复**道岔控制盒误报缺失**：路径动作建航点时误把 IR 道岔主方块坐标当作道岔盒位置，而道岔盒实际贴在分支轨道旁（坐标不同），导致引擎按主方块坐标找盒必然找不到、明明有盒却提示"控制盒缺失"。现在经道岔盒管理器反查真实盒位置，正常驱动红石切换。
+- 新增**道岔盒管理器界面**：调度台新增「道岔盒管理」按钮，列出世界内全部已加载的道岔控制盒（位置 / 模式 / 红石输出 / 关联 IR 道岔），支持点选**删除失效或不再需要的盒**、一键刷新。
+
+### English
+- Fixed **false "Switch Control Box missing" warnings**: route actions used the IR turnout main-block coordinates as the box position, but the box is actually placed next to the turnout branch track (different coordinates), so the engine looked for a box at the wrong position and always failed even when a box exists. The real box position is now resolved via the Switch Box Manager, and redstone switching works normally.
+- Added a **Switch Box Manager screen**: a new "Switch Box Manager" button on the Dispatch Desk lists every loaded Switch Control Box in the world (position / mode / redstone output / linked IR turnout), with click-to-select **delete for broken or unwanted boxes** and one-click refresh.
+
 ## v0.4.15
 
 ### 中文
