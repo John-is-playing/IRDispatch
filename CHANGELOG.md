@@ -1,5 +1,17 @@
 # Changelog / 更新日志
 
+## v0.4.17
+
+### 中文
+- **进站对标重做（纯刹车对标）**：接近停车点不再"油门拉满→刹车"交替对标。现在分三段：远处巡航拉满油门尽快达到限速；进入近站区（60 格内）先收油门滑行（惰行进站观感），需要制动时连续给刹车；**仅当刹车完全打开仍无法在剩余里程内停稳**（下坡/逆坡/黏着极限）才少量油门兜底，且接近停车点 2 格内禁用兜底防振荡。物理模拟靠前/靠后时按实际距离/速度实时加减刹车。
+- **站台进站限速（可配置）**：站台配置器新增「进站限速」按钮（阶梯档位 60/40/25/15/清除），列车**进入车站选框**（未框选时退化为站台区间）即自动把运行限速压到目标站台配置的进站限速，为纯刹车对标预留减速距离。未配置则沿用调度/运单限速。
+- 反馈式制动保留：缸压充风延迟补偿、车轮滑行保护、黏着上限在纯刹车区同样生效。
+
+### English
+- **Station approach reworked (pure-brake alignment)**: approaching the stop point no longer alternates "full throttle → brake". Now three phases: full throttle while cruising far away to reach the speed limit; within 60 blocks of the stop point, coast first (realistic glide-in), then apply continuous braking when needed; **throttle is only used as a last-resort assist when brakes fully open still cannot stop within the remaining distance** (downhill / adverse grade / adhesion limit), and it is disabled within 2 blocks of the stop point to prevent oscillation. Braking is continuously adjusted from actual distance/speed when the physics sim runs long or short.
+- **Configurable platform approach speed limit**: the Platform Editor gains an "approach speed limit" button (steps 60/40/25/15/clear). When a train **enters the station selection region** (falls back to the platform region if the station has no region), its running speed limit is clamped to the target platform's configured value, reserving braking distance for pure-brake alignment. Unconfigured platforms keep the dispatch/waybill limit.
+- Feedback braking retained: brake-cylinder lag compensation, wheel-slip protection, and adhesion cap all still apply in the pure-brake zone.
+
 ## v0.4.16
 
 ### 中文
