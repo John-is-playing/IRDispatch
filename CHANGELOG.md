@@ -1,5 +1,17 @@
 # Changelog / 更新日志
 
+## v0.4.20
+
+### 中文
+- **进站对标重做（IR 物理 1:1 复刻）**：刹车指令不再用固定减速度（1.0 m/s²）估算，改为按 IR 真实物理计算——车体自重、制鞋摩擦系数、黏着极限、实际坡度、当前缸压全部取自 IR 当前状态（`SimulationState.Configuration`），制动指令反解自"恰好能在剩余里程内停稳"。重车+弱制动不再高估制动能力，消除"刹车过度冲过头"。
+- **修复停不下/不对标**：此前到达判定用路径剩余里程，冲过停车点后剩余=0 也判"已到达"，车体停在停车点外侧却被满刹按住不再对位。现在到达判定用直线距离（收紧到 ~1 格内），停稳但够不到停车点时**少量油门蠕行对位**（推进或折返，方向由换向器决定）——这是"必要时才启用油门"：刹车已全开也无法到达时才用牵引挪过去。另加 3 秒兜底防卡死。
+- 滑行保护/黏着上限/缸压充风延迟补偿在 IR 物理指令下继续生效；打滑判定按 IR 原式（黏着力超极限 → 动摩擦退化）。
+
+### English
+- **Station alignment reworked (1:1 replica of IR physics)**: braking commands are no longer estimated from a fixed deceleration (1.0 m/s²). They are now computed from IR's real physics — car mass, brake-shoe friction coefficient, adhesion limit, actual grade, and current brake-pipe pressure all read from IR's live state (`SimulationState.Configuration`); the brake command is inverted from "stop exactly within the remaining distance". Heavy trains with weak brakes no longer over-estimate braking capability, eliminating "over-braking and overshooting".
+- **Fixed "can't stop / can't align"**: the arrival check previously used remaining path distance — overshooting the stop point made it 0 and counted as "arrived", leaving the train held by full brake outside the mark. Arrival now uses straight-line distance (tightened to ~1 block); when stopped but short of the stop point, a **small throttle creep** moves it onto the mark (forward or back, direction via the reverser) — this is the "throttle only when necessary" case: used only when brakes fully open still cannot reach it. A 3-second fallback prevents deadlock.
+- Slide protection / adhesion cap / brake-pipe lag compensation remain active under the IR-physics command; slide detection follows IR's formula (brake force beyond adhesion limit → kinetic-friction fallback).
+
 ## v0.4.19
 
 ### 中文
