@@ -1,5 +1,15 @@
 # Changelog / 更新日志
 
+## v0.4.24
+
+### 中文
+- **修复地图放大后停止渲染（超过客户端渲染距离即黑块）**：地图渲染依赖客户端已加载区块，而客户端渲染距离有限（约 8~12 区块）——放大超过该距离后远处区块在客户端为 null → 黑块，服务端强制加载的区块客户端拿不到数据。现在地图区域颜色改由**服务端采样**：单人/集成服直接后台线程采样服务端世界（零配置），专用服务器回退 remote `get_map_snapshot` 命令；客户端未加载区块用服务端采样颜色保底渲染（异步缓存，0.5 秒内填充真实地形色），任意倍率不再黑块。
+- 地图周期刷新从 2 秒缩短到 0.5 秒，未加载区块加载完成后地图更快重画。
+
+### English
+- **Fixed map stopping to render when zoomed out (black beyond client render distance)**: map rendering depends on client-loaded chunks, but the client render distance is limited (~8–12 chunks) — zooming beyond it leaves distant chunks null on the client → black, and server-side forced chunks aren't available to the client. Map area colors are now sampled **server-side**: single-player/integrated server samples the server world directly on a background thread (zero config); dedicated servers fall back to the remote `get_map_snapshot` command. Client-unloaded chunks render with the server-sampled color as a fallback (async cache, filled with real terrain colors within 0.5s), so no black at any zoom level.
+- Map periodic refresh shortened from 2s to 0.5s so freshly loaded chunks redraw sooner.
+
 ## v0.4.23
 
 ### 中文
