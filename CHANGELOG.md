@@ -1,5 +1,13 @@
 # Changelog / 更新日志
 
+## v0.4.23
+
+### 中文
+- **修复地图未加载区域仍显示黑块**（v0.4.22 遗留）：地图视野区块强制加载用的 NORMAL 票据受服务器"最大游玩票据"上限约束（默认约 200，且被运行中列车的票据占用），导致地图票据申请失败或强制加载被截断，视野区块根本没被加载、黑块不消失。现在改用 **ENTITY 类型票据 + 绑定玩家实体**（"玩家正在加载的区块"语义，不受 mod 票据上限约束），强制加载稳定生效；视野平移/缩放时自动卸载离开视野的旧区块（票据只保留当前视野，防泄漏）；票据申请失败会写一条日志便于排查。
+
+### English
+- **Fixed map still showing black for unloaded areas** (left over from v0.4.22): the map's forced chunk loading used a NORMAL ticket, which is capped by the server's "max played tickets" limit (~200 by default, and already consumed by running trains) — so the map ticket failed to be granted or its force-load was truncated, leaving view chunks unloaded and black. Now it uses an **ENTITY ticket bound to the player** ("chunks the player is loading" semantics, exempt from the mod ticket cap), so forced loading works reliably; panning/zooming auto-unloads chunks that leave the view (the ticket keeps only the current view, preventing leaks); a failed ticket request now logs a line for diagnosis.
+
 ## v0.4.22
 
 ### 中文
