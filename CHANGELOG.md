@@ -1,5 +1,13 @@
 # Changelog / 更新日志
 
+## v0.4.22
+
+### 中文
+- **地图实时渲染未加载区域**：站台编辑器与地图选点器的地图此前只渲染"已加载区块"，视野内未加载区块一律显示深灰黑块（"一片黑"）。现在 GUI 打开期间会自动**强制加载地图可视范围内的区块**（只加载地图范围，不加载更远），区块异步加载完成后地图自动重画，黑块逐渐被真实地形替换——实现"实时渲染未加载地图"。平移/缩放视野时增量加载新进入视野的区块；GUI 关闭时自动释放加载票据（区块回归正常加载规则）。列车渲染仍限制在地图范围内。
+
+### English
+- **Real-time rendering of unloaded map areas**: the Platform Editor and Map Picker previously only rendered loaded chunks — unloaded areas in view showed as dark gray blocks ("all black"). Now, while the GUI is open, chunks within the **map's visible range** are force-loaded automatically (only the map range, nothing beyond); as chunks load asynchronously the map redraws and black blocks are gradually replaced by real terrain — achieving "real-time rendering of the unloaded map". Panning/zooming incrementally loads newly visible chunks; closing the GUI releases the loading tickets (chunks return to normal loading rules). Train rendering remains clipped to the map range.
+
 ## v0.4.21
 
 ### 中文
