@@ -1,5 +1,13 @@
 # Changelog / 更新日志
 
+## v0.4.21
+
+### 中文
+- **蠕行对位优化（降低蠕动频率）**：此前"距离 bang-bang 油门"（误差>0 油门就在 0↔上限跳变）+ 满刹顿停 + 停稳才重新起步的循环，导致停车点附近一顿一顿高频蠕动。现在改为：低速即进入蠕行（速度目标控制，油门随速度误差平滑收敛到目标蠕行速度，缓慢建立牵引）；到达目标距离后按剩余误差比例制动平滑减速到停；并加 0.15 米滞回防止在边界来回切换。整体连续无顿挫，蠕动频率显著降低。
+
+### English
+- **Creep alignment optimized (lower jerk frequency)**: previously the "distance bang-bang throttle" (throttle jumps between 0 and max when error > 0) plus full-brake hard stops and restart-only-when-stopped cycles caused high-frequency jerky creeping near the stop point. Now: creep engages at low speed with velocity-target control (throttle converges smoothly to the target creep speed via speed error, building traction gradually); after reaching the target distance, braking is proportional to the remaining error for a smooth stop; a 0.15 m hysteresis prevents toggling at the boundary. The whole motion is continuous and jerk-free, markedly reducing creep frequency.
+
 ## v0.4.20
 
 ### 中文
