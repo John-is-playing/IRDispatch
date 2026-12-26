@@ -1,5 +1,13 @@
 # Changelog / 更新日志
 
+## v0.4.19
+
+### 中文
+- 修复**道岔主支路间拓扑断裂**（v0.4.18 回归）：上一版为防伪边加的"只允许段端点互缝"限制误伤了正常连接——主路与支路是不同轨道物件，在道岔根部分叉处靠相邻缝合连接，端点限制把这种缝禁了，导致主支路间无连边、寻路失败（表现为"无法规划铁路路径"）。现在恢复相邻缝合主导，防伪边只抑制同一道岔两条弯支线重叠区的互缝，不再影响主支路/跨段连接。
+
+### English
+- Fixed **topology break between turnout main and branch tracks** (v0.4.18 regression): the previous "sew only at segment endpoints" anti-shortcut restriction also blocked legitimate connections — the main track and the branch are different track objects joined by proximity sewing at the turnout root, and the endpoint restriction forbade that seam, leaving no edge between them and making pathfinding fail ("no route found"). Proximity sewing is restored as the primary mechanism; the anti-shortcut now only suppresses sewing between the two turn branches of the same turnout, without affecting main/branch or cross-segment connections.
+
 ## v0.4.18
 
 ### 中文
