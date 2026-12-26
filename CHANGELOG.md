@@ -1,5 +1,21 @@
 # Changelog / 更新日志
 
+## v0.4.18
+
+### 中文
+- **修复自动模式下道岔切不了方向**：旧版本（≤0.4.14）曾用"逻辑绑定"直接强制 IR 道岔，该强制态随存档持久化且**优先于红石**——升级后强制态一直残留，道岔盒的红石被压住，自动模式怎么翻都不生效。现在道岔盒驱动红石时会顺带清除关联道岔的残留强制态，红石通道恢复生效（老存档自动修复）。
+- **道岔红石持续校验**：路径动作不再"切一次就不管"。列车在道岔附近时持续核对红石输出与需求方向，红石被外部改动（手动切/盒被破坏重放）后下一 tick 自动重新驱动。
+- **寻路不再产生"捷径伪边"**：跨段缝合现在只允许发生在轨道段与段的真正衔接处（端点），禁止在轨道中部/道岔重叠区缝边——此前环线/并行线节点密集时会缝出物理上不连贯的捷径，导致"不选最近路/环线绕远"。
+- **无盒转弯加绕行代价**：兜底放行无盒道岔的弯支线时加权重，优先走有盒/直行路径，不再绕远从别的道岔转回去。
+- **铁路破坏后线路网立即刷新**：监听 IR 轨道方块的破坏/放置事件与道岔盒的增删，立即失效线路网缓存；缓存兜底过期时间从 30 秒缩短到 5 秒。此前只有"寻路失败/长时间无进展"才重建，铁路破坏但列车还能沿旧路径走一段时始终用旧拓扑。
+
+### English
+- **Fixed auto-mode turnouts not switching**: old versions (≤0.4.14) used "logical bindings" to force IR turnouts directly; that forced state persists across saves and **takes priority over redstone** — after upgrading it lingers, suppressing the box's redstone so auto-mode flips never take effect. The box now clears the linked turnout's lingering forced state when driving redstone, restoring the redstone channel (old saves self-heal).
+- **Continuous redstone verification**: route actions no longer "switch once and forget". While a train is near a turnout, the engine keeps verifying redstone output against the required direction; if redstone is changed externally (manual switch / box broken and re-placed), it re-drives on the next tick.
+- **No more "shortcut" phantom edges in pathfinding**: cross-segment sewing now only happens at real segment junctions (endpoints), forbidding seams mid-track or in turnout overlap zones — previously dense loop/parallel-line nodes could be sewn into physically inconsistent shortcuts, causing "not taking the nearest route / loops going the long way".
+- **Detour cost for box-less turns**: the fallback that allows box-less turnout branch edges now adds weight, preferring boxed/straight routes instead of looping back through another turnout.
+- **Rail network refreshes immediately after track damage**: listens for IR rail block break/place events and switch-box add/remove to invalidate the network cache instantly; the cache fallback expiry is shortened from 30s to 5s. Previously only "pathfinding failure / long no-progress" triggered a rebuild, so a damaged track still used the old topology while a train could coast along the old path.
+
 ## v0.4.17
 
 ### 中文
