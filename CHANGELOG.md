@@ -1,5 +1,17 @@
 # Changelog / 更新日志
 
+## v0.4.25
+
+### 中文
+- **修复地图渲染崩溃**（v0.4.24 引入）：v0.4.24 在客户端后台线程读世界采样地图颜色，与存档保存并发导致崩溃；同时客户端票据持有 World 引用造成世界泄漏、绑定玩家实体触发 UMC 警告。现在改为**Forge 网络包**方案：客户端只按视口逐片发送采样请求（16×16 一片，视口外不请求，无尺寸上限），服务端在**主线程**用票据强制加载对应区块并采样真实地形颜色后回送，客户端完全不碰世界。
+- **地图可渲染到任意倍率**：服务端用票据强制加载视野内任意区块并采样真实地形色回送，客户端未加载区块不再显示黑块；区块尚未就绪时自动排队，加载完成后补采回送。视口平移/缩放时自动卸载离开视野的服务端区块，避免服务端常驻海量区块。
+- 票据深度改用 Forge 允许上限 25（原 128 超限被警告）；服务端停止时释放全部票据，避免世界泄漏。
+
+### English
+- **Fixed map rendering crash** (introduced in v0.4.24): v0.4.24 sampled map colors from a client-side background thread reading the world, which raced with chunk saving and crashed the game; it also held World references in a client ticket (world leak) and bound the player entity (UMC warning). Now it uses **Forge network packets**: the client only requests samples per visible tile (16×16, nothing outside the viewport, no size limit), and the server force-loads those chunks on the **main thread** and returns real terrain colors — the client never touches the world.
+- **Map renders at any zoom level**: the server force-loads any in-view chunk via tickets and samples real terrain colors back, so client-unloaded chunks no longer show as black; tiles not yet ready are queued and sampled once loaded. Panning/zooming auto-unloads server chunks that leave the viewport, avoiding a huge resident chunk set.
+- Ticket depth now uses Forge's allowed maximum of 25 (128 was over the limit and warned); all tickets are released on server stop to avoid world leaks.
+
 ## v0.4.24
 
 ### 中文
