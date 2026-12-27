@@ -1,5 +1,17 @@
 # Changelog / 更新日志
 
+## v0.4.27
+
+### 中文
+- **修复地图始终不渲染的真正根因**：服务端采样的颜色原先存为 `0xFF000000 | color`，高位置 1 使 Java int 变成**负数**，而客户端用 `>= 0` 判断"有无快照"，于是把**真实颜色当成未知丢弃**，只剩黑块——所以无论怎么调都不生效。现在颜色按 `0xRRGGBB` 存（正数），`-1` 专表"未知"。
+- **修复地图打开后游戏卡死**：地图放大后视口可覆盖上千区块，服务端一次性强制加载全部区块会让区块提供器在同一 tick 批量加载，直接把服务端卡死（"Can't keep up! Running 2104ms behind, skipping 42 tick(s)"，日志停摆十几分钟）。现在服务端每 tick 最多新加载 2 个区块、最多回送 8 个片，地图**渐进铺满**（这正是"实时渲染"该有的样子）。
+- 客户端只请求**本地未加载**的区块片（本地已加载的用精确贴图渲染），单次刷新最多发 64 个请求，避免网络包洪峰。
+
+### English
+- **Fixed the real cause of the map never rendering**: server-sampled colors were stored as `0xFF000000 | color`, whose high bit makes the Java int **negative**, while the client used `>= 0` to mean "has snapshot" — so **real colors were discarded as unknown** and only black blocks remained, no matter what was changed. Colors are now stored as `0xRRGGBB` (positive), with `-1` reserved for "unknown".
+- **Fixed the game hanging when the map is opened**: at high zoom the viewport can cover over a thousand chunks; force-loading them all at once makes the chunk provider load them in a single tick, hanging the server ("Can't keep up! Running 2104ms behind, skipping 42 tick(s)", log stalled for minutes). The server now loads at most 2 new chunks and returns at most 8 tiles per tick, so the map **fills in progressively**.
+- The client now requests only chunks it has not loaded locally (locally loaded ones render with exact textures), capped at 64 requests per refresh to avoid network flooding.
+
 ## v0.4.26
 
 ### 中文
