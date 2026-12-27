@@ -1,5 +1,13 @@
 # Changelog / 更新日志
 
+## v0.4.26
+
+### 中文
+- **修复模组加载即崩溃**（v0.4.25 引入）：地图快照服务用 `FMLServerStoppingEvent` 作为 `@SubscribeEvent` 参数释放票据，但该事件继承自 `FMLStateEvent`→`FMLEvent`，**不是** Forge 的 `Event` 子类，Forge 在注册时直接抛 `IllegalArgumentException`（"has @SubscribeEvent annotation, but takes a argument that is not an Event class"）——游戏进不了主菜单就崩溃。现在改用合法的 `WorldEvent.Unload`（世界卸载时释放票据）。
+
+### English
+- **Fixed crash on mod load** (introduced in v0.4.25): the map snapshot service used `FMLServerStoppingEvent` as its `@SubscribeEvent` parameter to release tickets, but that event extends `FMLStateEvent`→`FMLEvent`, which is **not** a Forge `Event` subclass — Forge throws `IllegalArgumentException` at registration ("has @SubscribeEvent annotation, but takes a argument that is not an Event class"), crashing the game before the main menu. Now it uses the valid `WorldEvent.Unload` (tickets released when the world unloads).
+
 ## v0.4.25
 
 ### 中文
