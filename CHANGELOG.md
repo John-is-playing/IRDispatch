@@ -1,5 +1,17 @@
 # Changelog / 更新日志
 
+## v0.4.28
+
+### 中文
+- **修复地图黑块剩余原因**：① 客户端颜色缓存原为普通 `HashMap`，却被网络线程（写入回送）与渲染线程（读取）同时访问 → 数据竞争，轻则丢数据（黑块）重则崩溃，现改为 `ConcurrentHashMap`；② 服务端队列溢出/超时丢弃请求后，客户端已把该片标记为"已请求"永不重发 → 该片**永久黑块**，现改为超时（8 秒未回送）自动重试。
+- **新增 remote 调试命令**：`map_debug` 返回地图快照子系统的服务端与客户端计数（票据状态、强制加载区块数、待采样队列、已回送/丢弃片数、已请求/已缓存片数、重试次数），用于定位"不渲染"卡在哪一环；`map_probe` 对指定区域逐格报告"区块是否加载/顶面 y/颜色"，用于定位服务端采样为何失败。
+- 修掉一处编辑引入的笔误与缺失导入。
+
+### English
+- **Fixed remaining black blocks**: ① the client color cache was a plain `HashMap` accessed concurrently by the network thread (writing replies) and the render thread (reading) → data race, losing data (black blocks) or crashing; now a `ConcurrentHashMap`. ② When the server dropped a request (queue overflow/timeout) the client had already marked that tile as requested and never re-sent it → the tile stayed **permanently black**; now requests are retried automatically after an 8-second timeout.
+- **New remote debug commands**: `map_debug` returns server- and client-side counters for the map snapshot subsystem (ticket state, force-loaded chunk count, pending queue, sampled/dropped tiles, requested/cached tiles, retries) to pinpoint where rendering stalls; `map_probe` reports per-cell "chunk loaded / top Y / color" for a region to diagnose why server-side sampling fails.
+- Fixed an editing typo and a missing import.
+
 ## v0.4.27
 
 ### 中文
