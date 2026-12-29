@@ -1,5 +1,17 @@
 # Changelog / 更新日志
 
+## v0.4.30
+
+### 中文
+- **修复地图黑块的真正根因**（诊断确认）：服务端在区块**尚未填充完成**时就采样并回送了全 -1 的**空数据**，还把它记入"已采样集"——客户端缓存了这片空数据且不再请求 → 该片**永久黑块**。现在服务端必须等区块 `isLoaded()`（地形已生成）才采样，且**只回送有有效内容的片**；空内容留在队列等重试。客户端也不再缓存空数据，双向保证补片机制能把它补上。
+- 大视口（4000+ 片）填充提速：每 tick 强制加载 2→4 个区块、采样回送 8→16 片；请求超时 30 秒→180 秒（此前大视口会因超时丢弃大量片，那些片永远补不回来）。
+- remote `map_debug` 增加服务端"已采样集"与"空内容回送"计数，便于继续诊断。
+
+### English
+- **Fixed the real cause of the map's black tiles** (confirmed by diagnostics): the server sampled and replied with **all -1 empty data** while the chunk was **not yet fully populated**, and recorded it in the "sampled" set — the client cached that empty tile and never requested it again, making the tile **permanently black**. The server now waits for `Chunk.isLoaded()` (terrain generated) before sampling and **only replies tiles that actually contain data**; empty tiles stay queued for retry. The client likewise refuses to cache empty data, so the backfill mechanism can always replace it.
+- Faster filling for large viewports (4000+ tiles): 2→4 chunks force-loaded per tick, 8→16 tiles sampled per tick, and request timeout 30s→180s (large viewports previously timed out and dropped many tiles, which could never be recovered).
+- remote `map_debug` now also reports the server-side sampled set and empty replies for further diagnosis.
+
 ## v0.4.29
 
 ### 中文
