@@ -1,5 +1,17 @@
 # Changelog / 更新日志
 
+## v0.4.29
+
+### 中文
+- **修复地图仍有大片黑块**：诊断发现服务端采样与客户端回送都正常（256 片全部往返成功），但视口在 1.05 像素/格下覆盖约 **2772 个区块片**，而客户端此前"每片一个请求包 + 每次刷新最多 64 片"——永远追不上视口大小，地图只能填满前一小块。现在改为**视口模式**：刷新时**一个包**上报整个视口边界，服务端按视口把缺失的片全部排队（限流渐进加载/采样）。
+- **补片机制**：客户端每 2 秒重报一次视口，服务端用"已采样集"去重后只补尚未采样到的片 → 被队列溢出/超时丢弃的片也会补回，不会留下永久黑块。
+- 服务端采样队列上限 512 → 4096，足够覆盖大视口。
+
+### English
+- **Fixed large black areas still on the map**: diagnostics showed server sampling and client replies were both fine (all 256 tiles round-tripped), but at 1.05 px/block the viewport spans about **2772 chunk tiles**, while the client previously sent "one request packet per tile, at most 64 tiles per refresh" — it could never keep up with the viewport, so only a small corner ever filled. Now it uses **viewport mode**: a single packet reports the whole viewport bounds and the server queues every missing tile (loading and sampling throttled).
+- **Tile backfill**: the client re-reports the viewport every 2 seconds and the server de-duplicates with a "sampled" set, so only tiles not yet sampled are queued — tiles dropped by queue overflow or timeout get retried, leaving no permanently black tiles.
+- Server sampling queue cap raised 512 → 4096, enough for large viewports.
+
 ## v0.4.28
 
 ### 中文
